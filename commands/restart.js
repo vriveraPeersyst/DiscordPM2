@@ -1,20 +1,19 @@
 /** @type {BaseCommand} */
 module.exports = {
     verify: async function(message) {
-        return /^start .+/.test(message.content);
+        return /^pm2 restart .+/.test(message.content);
     },
     run: async function(message) {
-        this.pm2.list((error, processList) => {
+        let name = message.content.slice(12).trim();
+
+        if (~~name == name) name = ~~name;
+
+        this.pm2.restart(name, error => {
             if (error) {
-                message.reply(`Error happened: ${error.message}`);
-                this.logger.onError(error);
-                return;
+                message.reply(`Error: ${error.message}`);
+            } else {
+                message.reply(`Process **${name}** restarted!`);
             }
-
-            for(let ps of processList) {
-
-            }
-            
-        });
+        })
     }
 }
