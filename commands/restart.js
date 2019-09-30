@@ -14,6 +14,6 @@ module.exports = {
             } else {
                 message.reply(`Process **${name}** restarted!`);
             }
-        })
+        });
     }
 }
