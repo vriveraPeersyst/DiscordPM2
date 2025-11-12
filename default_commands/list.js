@@ -20,7 +20,6 @@ module.exports = {
         processList.forEach((ps, i) => {
 
             let tbl = {
-                name: ps.name,
                 pid:  ps.pid,
                 mem: (ps.monit.memory / 1024 / 1024).toFixed(1) + " MB",
                 cpu:    (ps.monit.cpu).toFixed(1) + "%",
@@ -28,7 +27,7 @@ module.exports = {
                 status:   ps.pm2_env.status
             };
 
-            embed.addField(`Process ${i + 1}`, "```yaml\n" + Table(tbl) + "\n```");
+            embed.addField(`${ps.pm_id} │ ${ps.name}`, "```yaml\n" + Table(tbl) + "\n```");
         });
         
         if (processList.length)

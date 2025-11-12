@@ -3,8 +3,8 @@ const path = require("path");
 const configPath = path.resolve(__dirname, "bot-config.json");
 
 let DefaultBotConfig = {
-    Token: "",
-    Owner: "",
+    Token: "YOUR_DISCORD_BOT_TOKEN_HERE",
+    Owner: "725744944328867941",
 }
 
 if (!fs.existsSync(configPath)) {
